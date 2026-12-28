@@ -99,14 +99,14 @@ export function PaymentsExpensesPage() {
         <div
           role="tablist"
           aria-label="Payments and Expenses Sections"
-          className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700"
+          className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 max-w-full"
         >
           <button
             type="button"
             role="tab"
             aria-selected={tab === 'payments'}
             onClick={() => setTab('payments')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap ${
+            className={`px-3 py-2 sm:py-1.5 text-xs font-medium rounded-md sm:whitespace-nowrap flex-1 sm:flex-initial text-center ${
               tab === 'payments'
                 ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400'
@@ -119,7 +119,7 @@ export function PaymentsExpensesPage() {
             role="tab"
             aria-selected={tab === 'expenses'}
             onClick={() => setTab('expenses')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap ${
+            className={`px-3 py-2 sm:py-1.5 text-xs font-medium rounded-md sm:whitespace-nowrap flex-1 sm:flex-initial text-center ${
               tab === 'expenses'
                 ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400'
@@ -129,13 +129,13 @@ export function PaymentsExpensesPage() {
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {tab === 'payments' && canVerifyPayments && (
             <button
               type="button"
               onClick={() => setShowManualForm((v) => !v)}
               style={{ backgroundColor: activeTenant.primary_color }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white rounded-lg whitespace-nowrap"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white rounded-lg whitespace-nowrap min-h-[40px]"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Post Manual Payment (Treasurer)</span>
@@ -146,7 +146,7 @@ export function PaymentsExpensesPage() {
               type="button"
               onClick={() => setShowExpenseForm((v) => !v)}
               style={{ backgroundColor: activeTenant.primary_color }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white rounded-lg whitespace-nowrap"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white rounded-lg whitespace-nowrap min-h-[40px]"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Record New Expense</span>
@@ -170,7 +170,7 @@ export function PaymentsExpensesPage() {
           {showManualForm && (
             <form
               onSubmit={handleManualPost}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs"
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4 text-xs"
             >
               <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
                 Treasurer Manual Payment Posting (Maker-Checker: Requires 2 Executive Approvals)
@@ -273,18 +273,18 @@ export function PaymentsExpensesPage() {
                   />
                 </div>
               </div>
-              <div className="flex justify-end gap-2">
+              <div className="flex flex-wrap justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowManualForm(false)}
-                  className="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg"
+                  className="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg min-h-[38px]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   style={{ backgroundColor: activeTenant.primary_color }}
-                  className="px-4 py-2 font-semibold text-white rounded-lg"
+                  className="px-4 py-2 font-semibold text-white rounded-lg min-h-[38px]"
                 >
                   Submit Manual Payment
                 </button>
@@ -293,7 +293,7 @@ export function PaymentsExpensesPage() {
           )}
 
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto max-w-full">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
@@ -415,7 +415,7 @@ export function PaymentsExpensesPage() {
           {showExpenseForm && (
             <form
               onSubmit={handleRecordExpense}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs"
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4 text-xs"
             >
               <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
                 Record SACCO Expense (Requires 2 Executive Management Approvals)
@@ -501,18 +501,18 @@ export function PaymentsExpensesPage() {
                   </select>
                 </div>
               </div>
-              <div className="flex justify-end gap-2">
+              <div className="flex flex-wrap justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowExpenseForm(false)}
-                  className="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg"
+                  className="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg min-h-[38px]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   style={{ backgroundColor: activeTenant.primary_color }}
-                  className="px-4 py-2 font-semibold text-white rounded-lg"
+                  className="px-4 py-2 font-semibold text-white rounded-lg min-h-[38px]"
                 >
                   Submit Expense for Approval
                 </button>
@@ -521,7 +521,7 @@ export function PaymentsExpensesPage() {
           )}
 
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto max-w-full">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">

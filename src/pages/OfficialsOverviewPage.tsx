@@ -183,15 +183,15 @@ export function OfficialsOverviewPage() {
   return (
     <div className="space-y-6">
       {/* KPI Summary Grid */}
-      <section aria-label="SACCO Financial KPI Summary" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+      <section aria-label="SACCO Financial KPI Summary" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
         {kpis.map((k) => (
           <div
             key={k.label}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 min-w-0"
           >
             <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{k.label}</div>
             <div
-              className={`mt-2 text-xl font-display font-bold font-mono-num ${
+              className={`mt-2 text-lg sm:text-xl font-display font-bold font-mono-num break-words ${
                 k.highlight
                   ? 'text-emerald-800 dark:text-emerald-400'
                   : 'text-slate-900 dark:text-slate-100'
@@ -205,8 +205,8 @@ export function OfficialsOverviewPage() {
       </section>
 
       {/* Interactive Recharts Row */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 min-w-0">
           <div className="mb-4">
             <h2 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
               Monthly Revenue vs. Expenses vs. Net Profit
@@ -215,12 +215,16 @@ export function OfficialsOverviewPage() {
               Aggregated strictly from posted immutable ledger lines (KES)
             </p>
           </div>
-          <div className="h-64 w-full">
+          <div className="h-60 sm:h-64 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={monthlyTrendData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+              <ComposedChart data={monthlyTrendData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#64748B' }} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                <YAxis
+                  width={48}
+                  tick={{ fontSize: 11, fill: '#64748B' }}
+                  tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
+                />
                 <Tooltip
                   formatter={(value) => formatKES(Number(value ?? 0))}
                   contentStyle={{
@@ -245,7 +249,7 @@ export function OfficialsOverviewPage() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 min-w-0">
           <div className="mb-4">
             <h2 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
               Employer Business Portfolio Breakdown
@@ -254,12 +258,16 @@ export function OfficialsOverviewPage() {
               BOSA Deposits vs. Active Loan Book across {scoped.memberGroups.map((g) => g.name).join(', ')}
             </p>
           </div>
-          <div className="h-64 w-full">
+          <div className="h-60 sm:h-64 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={businessPortfolioData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+              <BarChart data={businessPortfolioData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                 <XAxis dataKey="business" tick={{ fontSize: 11, fill: '#64748B' }} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                <YAxis
+                  width={48}
+                  tick={{ fontSize: 11, fill: '#64748B' }}
+                  tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
+                />
                 <Tooltip
                   formatter={(value) => formatKES(Number(value ?? 0))}
                   contentStyle={{
@@ -279,8 +287,8 @@ export function OfficialsOverviewPage() {
 
       {/* PER-MEMBER PROFIT & EXPENSE BREAKDOWN TABLE */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
+        <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="min-w-0">
             <h2 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
               Per-Member Profit &amp; Expense Breakdown
             </h2>
@@ -289,14 +297,14 @@ export function OfficialsOverviewPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0">
-            <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 w-full lg:w-auto min-w-0">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg max-w-full">
               {['ALL', ...scoped.memberGroups.map((g) => g.name)].map((grp) => (
                 <button
                   key={grp}
                   type="button"
                   onClick={() => setBusinessFilter(grp)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                  className={`px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     businessFilter === grp
                       ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
@@ -307,7 +315,7 @@ export function OfficialsOverviewPage() {
               ))}
             </div>
 
-            <div className="relative">
+            <div className="relative flex-1 min-w-[140px] sm:flex-initial">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="text"
@@ -315,14 +323,14 @@ export function OfficialsOverviewPage() {
                 placeholder="Search member..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-40 pl-8 pr-2.5 py-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800"
+                className="w-full sm:w-40 pl-8 pr-2.5 py-2 sm:py-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800"
               />
             </div>
 
             <button
               type="button"
               onClick={handleExportMemberPnL}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export CSV</span>
@@ -330,7 +338,7 @@ export function OfficialsOverviewPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-full">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 font-medium">
@@ -353,27 +361,27 @@ export function OfficialsOverviewPage() {
               ) : (
                 filteredRows.map((r) => (
                   <tr key={r.memberId} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-4 whitespace-nowrap">
                       <div className="font-medium text-slate-900 dark:text-slate-100">{r.memberName}</div>
                       <div className="text-[11px] text-slate-500 font-mono-num">{r.employeeCode}</div>
                     </td>
-                    <td className="py-3 px-4 text-slate-700 dark:text-slate-300 font-medium">
+                    <td className="py-3 px-4 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                       {r.businessName}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono-num text-slate-900 dark:text-slate-100">
+                    <td className="py-3 px-4 text-right font-mono-num text-slate-900 dark:text-slate-100 whitespace-nowrap">
                       {formatKES(r.bosaSavings)}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono-num text-slate-700 dark:text-slate-300">
+                    <td className="py-3 px-4 text-right font-mono-num text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       {formatKES(r.activeLoanBalance)}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono-num text-slate-900 dark:text-slate-100">
+                    <td className="py-3 px-4 text-right font-mono-num text-slate-900 dark:text-slate-100 whitespace-nowrap">
                       {formatKES(r.totalRevenueEarned)}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono-num text-amber-700 dark:text-amber-400">
+                    <td className="py-3 px-4 text-right font-mono-num text-amber-700 dark:text-amber-400 whitespace-nowrap">
                       {formatKES(r.totalExpensesAllocated)}
                     </td>
                     <td
-                      className={`py-3 px-4 text-right font-mono-num font-semibold ${
+                      className={`py-3 px-4 text-right font-mono-num font-semibold whitespace-nowrap ${
                         r.netProfitFromMember >= 0
                           ? 'text-emerald-800 dark:text-emerald-400'
                           : 'text-red-700 dark:text-red-400'
@@ -386,7 +394,7 @@ export function OfficialsOverviewPage() {
               )}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 font-semibold text-slate-900 dark:text-slate-100">
+              <tr className="border-t-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                 <td className="py-3.5 px-4">Total ({filteredRows.length} Members)</td>
                 <td className="py-3.5 px-4">
                   {businessFilter === 'ALL' ? 'ASL · WSML · SONY' : businessFilter}

@@ -105,7 +105,7 @@ export function AppShell({ children }: AppShellProps) {
   const sidebarContent = (
     <div className="flex flex-col h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
       {/* Brand Header */}
-      <div className="px-5 py-5 border-b border-slate-200 dark:border-slate-800">
+      <div className="px-4 sm:px-5 pr-14 lg:pr-5 py-4 sm:py-5 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-3">
           <div
             className="w-9 h-9 rounded-lg flex items-center justify-center text-white font-display font-bold text-sm shrink-0"
@@ -268,7 +268,7 @@ export function AppShell({ children }: AppShellProps) {
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="absolute top-3 right-3 p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="absolute top-3 right-3 p-2.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <X className="w-5 h-5" />
             </button>
@@ -280,15 +280,15 @@ export function AppShell({ children }: AppShellProps) {
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Navigation Bar */}
-        <header className="no-print sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 py-3">
-          <div className="flex items-center justify-between gap-4">
+        <header className="no-print sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 lg:gap-4">
             {/* Zone 1: Mobile Menu + Breadcrumb Title */}
-            <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shrink-0"
+                className="lg:hidden p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shrink-0"
               >
                 <Menu className="w-4 h-4" />
               </button>
@@ -303,7 +303,7 @@ export function AppShell({ children }: AppShellProps) {
             </div>
 
             {/* Zone 2 & 3: Workspace Switcher + Role/Tenant Switcher + Theme + Reset */}
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               {/* Official <-> Member Persistent Workspace Toggle */}
               {(canSwitchToMember || canSwitchToOfficial) && (
                 <div
@@ -370,7 +370,7 @@ export function AppShell({ children }: AppShellProps) {
                   aria-label="Switch Active User Role"
                   value={currentUser.id}
                   onChange={(e) => switchUserById(e.target.value)}
-                  className="text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 sm:px-2.5 py-2 text-slate-700 dark:text-slate-200 max-w-[120px] sm:max-w-[230px]"
+                  className="text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 sm:px-2.5 py-2 text-slate-700 dark:text-slate-200 min-w-0 max-w-[104px] min-[400px]:max-w-[140px] sm:max-w-[200px] lg:max-w-[230px]"
                 >
                   {db.users.map((u) => {
                     const tName =
@@ -409,11 +409,13 @@ export function AppShell({ children }: AppShellProps) {
               <button
                 type="button"
                 onClick={resetDemoData}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                aria-label="Reset Demo Data"
+                title="Reset Demo Data"
+                className="inline-flex items-center justify-center gap-1.5 p-2 sm:px-3 sm:py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden xl:inline">Reset Demo Data</span>
-                <span className="xl:hidden">Reset</span>
+                <span className="hidden sm:inline xl:hidden">Reset</span>
               </button>
             </div>
           </div>
@@ -425,7 +427,7 @@ export function AppShell({ children }: AppShellProps) {
                 <button
                   type="button"
                   onClick={() => toggleWorkspaceMode('OFFICIAL')}
-                  className={`flex-1 py-1.5 text-xs font-medium rounded-md border ${
+                  className={`flex-1 py-2 text-xs font-medium rounded-md border whitespace-nowrap ${
                     workspaceMode === 'OFFICIAL'
                       ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900'
                       : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -438,7 +440,7 @@ export function AppShell({ children }: AppShellProps) {
                 <button
                   type="button"
                   onClick={() => toggleWorkspaceMode('MEMBER')}
-                  className={`flex-1 py-1.5 text-xs font-medium rounded-md border ${
+                  className={`flex-1 py-2 text-xs font-medium rounded-md border whitespace-nowrap ${
                     workspaceMode === 'MEMBER'
                       ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900'
                       : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -452,7 +454,7 @@ export function AppShell({ children }: AppShellProps) {
         </header>
 
         {/* Main Viewport */}
-        <main className="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto print-full">
+        <main className="flex-1 p-3 sm:p-4 lg:p-6 max-w-[1440px] w-full mx-auto print-full">
           {children}
         </main>
       </div>
@@ -461,7 +463,7 @@ export function AppShell({ children }: AppShellProps) {
       {toasts.length > 0 && (
         <div
           aria-live="polite"
-          className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-md no-print"
+          className="fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-4 sm:right-4 z-50 flex flex-col gap-2 sm:max-w-md no-print"
         >
           {toasts.map((t) => (
             <div

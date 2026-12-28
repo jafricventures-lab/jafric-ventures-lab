@@ -268,9 +268,9 @@ export function MemberPortalPage() {
   return (
     <div className="space-y-6">
       {/* Member Identity & M-Pesa Primary CTA */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <div className="text-xs text-slate-500 dark:text-slate-400">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="min-w-0">
+          <div className="text-xs text-slate-500 dark:text-slate-400 break-words">
             {member.member_number} · {member.employee_code} · {memberGroup?.name} · KRA PIN {member.kra_pin}
           </div>
           <h2 className="font-display font-bold text-lg text-slate-900 dark:text-slate-100 mt-0.5">
@@ -278,13 +278,13 @@ export function MemberPortalPage() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
           {currentUser.role_category !== 'MEMBER' && (
             <select
               aria-label="Preview Member Profile"
               value={member.id}
               onChange={(e) => setPreviewMemberId(e.target.value)}
-              className="text-xs border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 bg-white dark:bg-slate-800"
+              className="w-full sm:w-auto max-w-full min-w-0 text-xs border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 bg-white dark:bg-slate-800 min-h-[40px]"
             >
               {scoped.members.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -297,40 +297,40 @@ export function MemberPortalPage() {
             type="button"
             onClick={() => setShowMpesaModal(true)}
             style={{ backgroundColor: activeTenant.primary_color }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white rounded-lg hover:opacity-95 whitespace-nowrap"
+            className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white rounded-lg hover:opacity-95 whitespace-nowrap min-h-[40px]"
           >
-            <Smartphone className="w-4 h-4" aria-hidden="true" />
+            <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Pay via M-Pesa / Extra Cash</span>
           </button>
         </div>
       </section>
 
       {/* 4 Derived Member KPI Cards */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 min-w-0">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Share Capital</div>
-          <div className="mt-2 text-xl font-display font-bold font-mono-num">{formatKES(balances.shareCapital)}</div>
+          <div className="mt-2 text-lg sm:text-xl font-display font-bold font-mono-num break-words">{formatKES(balances.shareCapital)}</div>
           <div className="mt-1 text-xs text-slate-500">Permanent member equity</div>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 min-w-0">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">BOSA Deposits</div>
-          <div className="mt-2 text-xl font-display font-bold font-mono-num">{formatKES(balances.bosaDeposits)}</div>
+          <div className="mt-2 text-lg sm:text-xl font-display font-bold font-mono-num break-words">{formatKES(balances.bosaDeposits)}</div>
           <div className="mt-1 text-xs text-slate-500">
             Loan limit ({activeTenant.normal_loan_multiplier}x): {formatKES(balances.bosaDeposits * activeTenant.normal_loan_multiplier)}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 min-w-0">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Free BOSA Available</div>
-          <div className="mt-2 text-xl font-display font-bold font-mono-num text-emerald-800 dark:text-emerald-400">
+          <div className="mt-2 text-lg sm:text-xl font-display font-bold font-mono-num text-emerald-800 dark:text-emerald-400 break-words">
             {formatKES(balances.freeBosaDeposits)}
           </div>
           <div className="mt-1 text-xs text-slate-500 font-mono-num">
             Locked for guarantees: {formatKES(balances.lockedGuarantees)}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 min-w-0">
           <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Active Loan Balance</div>
-          <div className="mt-2 text-xl font-display font-bold font-mono-num">{formatKES(balances.loanBalance)}</div>
+          <div className="mt-2 text-lg sm:text-xl font-display font-bold font-mono-num break-words">{formatKES(balances.loanBalance)}</div>
           <div className="mt-1 text-xs text-slate-500 font-mono-num">
             Monthly installments: {formatKES(activeInstallments)}
           </div>
@@ -338,11 +338,11 @@ export function MemberPortalPage() {
       </section>
 
       {/* Row: Adjustable Regular Monthly Savings + M-Pesa Submissions Status */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {/* Adjustable Regular Monthly Savings */}
         <form
           onSubmit={handleSaveMonthlySavings}
-          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4 text-xs min-w-0"
         >
           <div className="flex items-center gap-2">
             <PiggyBank className="w-4 h-4 text-slate-600 dark:text-slate-400" aria-hidden="true" />
@@ -394,21 +394,21 @@ export function MemberPortalPage() {
         </form>
 
         {/* M-Pesa Paybill Instructions & Recent Submissions */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 text-xs">
-          <div className="flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3 text-xs min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
               M-Pesa Paybill Details &amp; Submitted Codes
             </h3>
             <button
               type="button"
               onClick={() => setShowMpesaModal(true)}
-              className="font-semibold underline text-emerald-800 dark:text-emerald-400"
+              className="font-semibold underline text-emerald-800 dark:text-emerald-400 shrink-0"
             >
               Submit New Code
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-mono-num">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 sm:gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-mono-num">
             <div>
               <div className="text-[11px] text-slate-500">Paybill Number</div>
               <div className="font-bold text-sm text-slate-900 dark:text-slate-100">{activeTenant.paybill_number}</div>
@@ -417,7 +417,7 @@ export function MemberPortalPage() {
               <div className="text-[11px] text-slate-500">Account Number</div>
               <div className="font-bold text-sm text-slate-900 dark:text-slate-100">{activeTenant.account_number}</div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[11px] text-slate-500">Account Name</div>
               <div className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
                 {activeTenant.account_display_name}
@@ -432,9 +432,9 @@ export function MemberPortalPage() {
               memberPendingPayments.map((pp) => (
                 <div
                   key={pp.id}
-                  className="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100 dark:border-slate-800 last:border-0"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 py-2 border-b border-slate-100 dark:border-slate-800 last:border-0"
                 >
-                  <div>
+                  <div className="min-w-0 break-words">
                     <span className="font-mono-num font-semibold">{pp.mpesa_or_bank_ref}</span>
                     <span className="mx-1.5 text-slate-400">·</span>
                     <span>{pp.purpose.replace('_', ' ')}</span>
@@ -459,11 +459,11 @@ export function MemberPortalPage() {
       </section>
 
       {/* LOAN APPLICATION & LIVE TOP-UP CALCULATOR */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-2">
-            <Landmark className="w-4 h-4 text-slate-600 dark:text-slate-400" aria-hidden="true" />
-            <div>
+          <div className="flex items-start gap-2 min-w-0">
+            <Landmark className="w-4 h-4 text-slate-600 dark:text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
+            <div className="min-w-0">
               <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
                 Loan Application &amp; Live Top-Up / Advance Calculator
               </h3>
@@ -473,11 +473,11 @@ export function MemberPortalPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs shrink-0">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs max-w-full sm:shrink-0">
             <button
               type="button"
               onClick={() => setLoanMode('NORMAL')}
-              className={`px-3 py-1.5 rounded-md font-medium whitespace-nowrap ${
+              className={`px-3 py-2 sm:py-1.5 rounded-md font-medium whitespace-nowrap ${
                 loanMode === 'NORMAL'
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400'
@@ -489,7 +489,7 @@ export function MemberPortalPage() {
               type="button"
               disabled={activeNormalLoans.length === 0}
               onClick={() => setLoanMode('TOPUP')}
-              className={`px-3 py-1.5 rounded-md font-medium whitespace-nowrap disabled:opacity-40 ${
+              className={`px-3 py-2 sm:py-1.5 rounded-md font-medium whitespace-nowrap disabled:opacity-40 ${
                 loanMode === 'TOPUP'
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400'
@@ -503,7 +503,7 @@ export function MemberPortalPage() {
                 setLoanMode('ADVANCE');
                 setLoanGrossInput('20000');
               }}
-              className={`px-3 py-1.5 rounded-md font-medium whitespace-nowrap ${
+              className={`px-3 py-2 sm:py-1.5 rounded-md font-medium whitespace-nowrap ${
                 loanMode === 'ADVANCE'
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400'
@@ -537,7 +537,7 @@ export function MemberPortalPage() {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="loan-gross-input" className="block font-medium mb-1">
                   Requested Gross Amount (KES)
@@ -614,7 +614,7 @@ export function MemberPortalPage() {
                       );
                       return (
                         <div key={peer.id} className="flex items-center justify-between gap-2">
-                          <span className="truncate">
+                          <span className="truncate min-w-0 flex-1">
                             {peer.full_name} (Free: {formatKES(peerBal.freeBosaDeposits)})
                           </span>
                           <input
@@ -630,7 +630,7 @@ export function MemberPortalPage() {
                                 [peer.id]: e.target.value,
                               })
                             }
-                            className="w-28 text-right border border-slate-300 dark:border-slate-700 rounded px-2 py-1 bg-white dark:bg-slate-800 font-mono-num"
+                            className="w-24 sm:w-28 shrink-0 text-right border border-slate-300 dark:border-slate-700 rounded px-2 py-1.5 bg-white dark:bg-slate-800 font-mono-num"
                           />
                         </div>
                       );
@@ -759,7 +759,7 @@ export function MemberPortalPage() {
               </>
             )}
 
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between font-mono-num">
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex flex-wrap justify-between gap-1.5 font-mono-num">
               <span>Deduction Cap Check (Max {formatKES(loanCapCheck.maxMonthlyDeduction)})</span>
               <span
                 className={
@@ -779,9 +779,9 @@ export function MemberPortalPage() {
 
       {/* PRO-RATA GUARANTOR TRACKER */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2">
-          <Users className="w-4 h-4 text-slate-600 dark:text-slate-400" aria-hidden="true" />
-          <div>
+        <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start gap-2">
+          <Users className="w-4 h-4 text-slate-600 dark:text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
+          <div className="min-w-0">
             <h3 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
               Pro-Rata Guarantor Tracker (Dual-Trigger Collateral Release)
             </h3>
@@ -791,7 +791,7 @@ export function MemberPortalPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-full">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
@@ -865,9 +865,9 @@ export function MemberPortalPage() {
                 return (
                   <div
                     key={g.pledgeId}
-                    className="flex items-center justify-between gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-700"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <div className="font-semibold text-slate-900 dark:text-slate-100">
                         {borrower?.full_name} ({loanObj?.loan_number})
                       </div>
@@ -906,7 +906,7 @@ export function MemberPortalPage() {
 
       {/* Personal Statement */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
             My Immutable Ledger Statement ({memberLedger.length} Entries)
           </h3>
@@ -926,13 +926,13 @@ export function MemberPortalPage() {
                 ])
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Download Statement CSV</span>
           </button>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-full">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
@@ -966,20 +966,20 @@ export function MemberPortalPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="mpesa-modal-title"
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
           <form
             onSubmit={handleSubmitMpesa}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full p-6 space-y-4 text-xs"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4 text-xs my-auto"
           >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 id="mpesa-modal-title" className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
                 Pay via M-Pesa Paybill &amp; Submit Code
               </h3>
               <button
                 type="button"
                 onClick={() => setShowMpesaModal(false)}
-                className="text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+                className="text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 px-2 py-1.5 rounded-md shrink-0"
               >
                 Close
               </button>
@@ -1040,7 +1040,7 @@ export function MemberPortalPage() {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="mp-amount" className="block font-medium mb-1">
                   Amount Paid (KES)

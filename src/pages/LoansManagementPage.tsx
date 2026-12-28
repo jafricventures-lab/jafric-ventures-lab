@@ -45,8 +45,8 @@ export function LoansManagementPage() {
   return (
     <div className="space-y-6">
       {/* Governance Rules Header */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="min-w-0">
           <h2 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
             Loan Appraisal &amp; Multi-Signature Disbursement Queue
           </h2>
@@ -55,7 +55,7 @@ export function LoansManagementPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs max-w-full">
           {(
             [
               { id: 'ALL', label: 'All' },
@@ -103,7 +103,7 @@ export function LoansManagementPage() {
             return (
               <article
                 key={loan.id}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div>
@@ -132,7 +132,7 @@ export function LoansManagementPage() {
 
                     {/* Stage 2 Action */}
                     {loan.status === 'STAGE_2_CREDIT_APPRAISAL' && !isSelfApplicant && (
-                      <div className="flex items-center gap-2 text-xs">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
                         {canCreditAppraise && !creditSigned ? (
                           <button
                             type="button"
@@ -164,7 +164,7 @@ export function LoansManagementPage() {
 
                     {/* Stage 3 Action */}
                     {loan.status === 'STAGE_3_EXECUTIVE_DISBURSEMENT' && !isSelfApplicant && (
-                      <div className="flex items-center gap-2 text-xs">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
                         {canDisburseExec && !execSigned ? (
                           <button
                             type="button"
@@ -251,9 +251,9 @@ export function LoansManagementPage() {
                       {loanGuarantors.map((g) => (
                         <div
                           key={g.pledgeId}
-                          className="flex items-center justify-between gap-3 px-3 py-2 bg-slate-50 dark:bg-slate-800/50 rounded-lg text-xs"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 bg-slate-50 dark:bg-slate-800/50 rounded-lg text-xs"
                         >
-                          <div>
+                          <div className="min-w-0">
                             <div className="font-medium text-slate-900 dark:text-slate-100">
                               {g.guarantorName} ({g.sharePercent.toFixed(1)}%)
                             </div>

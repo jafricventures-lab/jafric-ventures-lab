@@ -128,9 +128,9 @@ export function CheckoffPage() {
   return (
     <div className="space-y-6">
       {/* Generate Monthly Deductions per Employer Business */}
-      <section className="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+      <section className="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
               Generate Employer Monthly Check-Off Schedule
             </h2>
@@ -139,8 +139,8 @@ export function CheckoffPage() {
             </p>
           </div>
 
-          <form onSubmit={handleGenerate} className="flex flex-wrap items-end gap-3 text-xs">
-            <div>
+          <form onSubmit={handleGenerate} className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 text-xs w-full lg:w-auto">
+            <div className="w-full sm:w-auto">
               <label htmlFor="chk-group" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Employer Business
               </label>
@@ -148,7 +148,7 @@ export function CheckoffPage() {
                 id="chk-group"
                 value={selectedGroupId}
                 onChange={(e) => setSelectedGroupId(e.target.value)}
-                className="border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 bg-white dark:bg-slate-800"
+                className="w-full sm:w-auto border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 bg-white dark:bg-slate-800 min-h-[40px]"
               >
                 {scoped.memberGroups.map((g) => (
                   <option key={g.id} value={g.id}>
@@ -157,7 +157,7 @@ export function CheckoffPage() {
                 ))}
               </select>
             </div>
-            <div>
+            <div className="w-full sm:w-auto">
               <label htmlFor="chk-month" className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Payroll Month
               </label>
@@ -166,14 +166,14 @@ export function CheckoffPage() {
                 type="month"
                 value={periodMonth}
                 onChange={(e) => setPeriodMonth(e.target.value)}
-                className="border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 bg-white dark:bg-slate-800 font-mono-num"
+                className="w-full sm:w-auto border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 bg-white dark:bg-slate-800 font-mono-num min-h-[40px]"
               />
             </div>
             <button
               type="submit"
               disabled={!canGenerate}
               style={canGenerate ? { backgroundColor: activeTenant.primary_color } : undefined}
-              className="inline-flex items-center gap-1.5 px-4 py-2 font-semibold text-white rounded-lg disabled:bg-slate-300 disabled:text-slate-600 disabled:cursor-not-allowed whitespace-nowrap"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-4 py-2 font-semibold text-white rounded-lg disabled:bg-slate-300 disabled:text-slate-600 disabled:cursor-not-allowed whitespace-nowrap min-h-[40px]"
             >
               <FileSpreadsheet className="w-4 h-4" aria-hidden="true" />
               <span>Generate Check-Off Schedule</span>
@@ -184,12 +184,12 @@ export function CheckoffPage() {
 
       {/* Check-Off Batches Queue & Verification Workflow */}
       <section className="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800">
           <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
             Check-Off Batches &amp; Cheque Verification Queue ({scoped.checkoffBatches.length})
           </h3>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-full">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
@@ -343,8 +343,8 @@ export function CheckoffPage() {
       {/* Active Batch Line-Item Deduction Schedule */}
       {activeBatch && (
         <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
+          <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
               <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
                 Employee Deduction Schedule — {activeBatch.batch_code} ({activeBatch.member_group_name})
               </h3>
@@ -352,11 +352,11 @@ export function CheckoffPage() {
                 Payroll Period {activeBatch.period_month} · {activeBatch.line_items.length} Employees · Total Expected {formatKES(activeBatch.expected_total)}
               </p>
             </div>
-            <div className="flex items-center gap-2 no-print">
+            <div className="flex flex-wrap items-center gap-2 no-print shrink-0">
               <button
                 type="button"
                 onClick={() => handleDownloadScheduleCsv(activeBatch)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Download CSV</span>
@@ -364,7 +364,7 @@ export function CheckoffPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
               >
                 <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Print PDF Schedule</span>
@@ -372,7 +372,7 @@ export function CheckoffPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto max-w-full">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
@@ -428,8 +428,8 @@ export function CheckoffPage() {
 
       {/* Treasurer Maximum Monthly Deduction Caps */}
       <section className="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
-          <div>
+        <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+          <div className="min-w-0">
             <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
               Treasurer Maximum Monthly Deduction Caps
             </h3>
@@ -438,13 +438,13 @@ export function CheckoffPage() {
             </p>
           </div>
           {!canSetMaxDed && (
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 shrink-0">
               <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
               <span>View Only (Treasurer Authority)</span>
             </span>
           )}
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-full">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">

@@ -308,9 +308,9 @@ export function ReportsCenterPage() {
   return (
     <div className="space-y-6">
       {/* Universal Report Download Hub */}
-      <section className="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+      <section className="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
               Universal Financial &amp; Oversight Report Center
             </h2>
@@ -323,14 +323,14 @@ export function ReportsCenterPage() {
             disabled={!canDownloadReports}
             onClick={() => window.print()}
             style={canDownloadReports ? { backgroundColor: activeTenant.primary_color } : undefined}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white rounded-lg disabled:bg-slate-300 disabled:text-slate-600 whitespace-nowrap"
+            className="w-full md:w-auto justify-center inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-2 text-xs font-semibold text-white rounded-lg disabled:bg-slate-300 disabled:text-slate-600 whitespace-nowrap shrink-0"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             <span>Print Active Report PDF</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
           <button
             type="button"
             disabled={!canDownloadReports}
@@ -401,7 +401,7 @@ export function ReportsCenterPage() {
       </section>
 
       {/* Report Tab Switcher */}
-      <div className="no-print flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+      <div className="no-print flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-xs max-w-full">
         {(
           [
             { id: 'revenue_engine', label: 'Revenue Engine & Variance' },
@@ -415,7 +415,7 @@ export function ReportsCenterPage() {
             key={t.id}
             type="button"
             onClick={() => setReportView(t.id)}
-            className={`px-3 py-1.5 font-medium rounded-md whitespace-nowrap ${
+            className={`px-3 py-2 sm:py-1.5 font-medium rounded-md sm:whitespace-nowrap text-left sm:text-center ${
               reportView === t.id
                 ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400'
@@ -429,9 +429,9 @@ export function ReportsCenterPage() {
       {/* VIEW 1: MONTHLY REVENUE ENGINE & VARIANCE */}
       {reportView === 'revenue_engine' && (
         <section className="space-y-5">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
                   Monthly Revenue Engine &amp; Expected Cashflow Forecast
                 </h3>
@@ -439,12 +439,12 @@ export function ReportsCenterPage() {
                   Expected Inflow = Committed Regular Savings + Scheduled Principal Repayment + Scheduled Interest
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs no-print">
+              <div className="flex flex-wrap items-center gap-2 text-xs no-print max-w-full">
                 <select
                   aria-label="Filter Cashflow by Employer Business"
                   value={groupFilter}
                   onChange={(e) => setGroupFilter(e.target.value)}
-                  className="border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 bg-white dark:bg-slate-800"
+                  className="w-full sm:w-auto border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-2 sm:py-1.5 bg-white dark:bg-slate-800"
                 >
                   <option value="">All Businesses</option>
                   {scoped.memberGroups.map((g) => (
@@ -453,7 +453,7 @@ export function ReportsCenterPage() {
                     </option>
                   ))}
                 </select>
-                <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg max-w-full">
                   {(
                     [
                       { id: '1M_CURRENT', label: 'Current Month' },
@@ -467,7 +467,7 @@ export function ReportsCenterPage() {
                       key={h.id}
                       type="button"
                       onClick={() => setHorizon(h.id)}
-                      className={`px-2.5 py-1 rounded font-medium whitespace-nowrap ${
+                      className={`px-2.5 py-1.5 sm:py-1 rounded font-medium whitespace-nowrap ${
                         horizon === h.id
                           ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                           : 'text-slate-600 dark:text-slate-400'
@@ -481,7 +481,7 @@ export function ReportsCenterPage() {
             </div>
 
             {/* Variance Summary Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-2">
               <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
                 <div className="text-xs text-slate-500">Expected Savings ({horizon})</div>
                 <div className="mt-1 font-mono-num font-bold text-sm text-slate-900 dark:text-slate-100">
@@ -559,8 +559,8 @@ export function ReportsCenterPage() {
       {/* VIEW 2: TRIAL BALANCE */}
       {reportView === 'trial_balance' && (
         <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-            <div>
+          <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="min-w-0">
               <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
                 General Ledger Trial Balance — {activeTenant.name}
               </h3>
@@ -568,12 +568,12 @@ export function ReportsCenterPage() {
                 Double-Entry Verification: {trialBalance.isBalanced ? 'Balanced (Total Debits === Total Credits)' : 'Imbalance Detected'}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-400">
-              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-400 shrink-0">
+              <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Debits === Credits Verified</span>
             </span>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto max-w-full">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
@@ -618,71 +618,71 @@ export function ReportsCenterPage() {
 
       {/* VIEW 3: INCOME STATEMENT & BALANCE SHEET */}
       {reportView === 'income_balance' && (
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 text-xs">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
             <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100 pb-2 border-b border-slate-200 dark:border-slate-800">
               Income Statement (Profit &amp; Loss)
             </h3>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between gap-3 py-1">
               <span className="text-slate-600 dark:text-slate-400">Loan Interest Revenue</span>
-              <span className="font-mono-num font-medium">{formatKES(statements.interestIncome)}</span>
+              <span className="font-mono-num font-medium shrink-0">{formatKES(statements.interestIncome)}</span>
             </div>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between gap-3 py-1">
               <span className="text-slate-600 dark:text-slate-400">3% Loan Insurance Fee Revenue</span>
-              <span className="font-mono-num font-medium">{formatKES(statements.insuranceIncome)}</span>
+              <span className="font-mono-num font-medium shrink-0">{formatKES(statements.insuranceIncome)}</span>
             </div>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between gap-3 py-1">
               <span className="text-slate-600 dark:text-slate-400">10% Top-Up Fee Revenue</span>
-              <span className="font-mono-num font-medium">{formatKES(statements.topupIncome)}</span>
+              <span className="font-mono-num font-medium shrink-0">{formatKES(statements.topupIncome)}</span>
             </div>
-            <div className="flex justify-between py-2 border-t border-slate-200 dark:border-slate-800 font-semibold">
+            <div className="flex justify-between gap-3 py-2 border-t border-slate-200 dark:border-slate-800 font-semibold">
               <span>Total Revenue</span>
-              <span className="font-mono-num">{formatKES(statements.totalRevenue)}</span>
+              <span className="font-mono-num shrink-0">{formatKES(statements.totalRevenue)}</span>
             </div>
-            <div className="flex justify-between py-1 text-amber-700 dark:text-amber-400">
+            <div className="flex justify-between gap-3 py-1 text-amber-700 dark:text-amber-400">
               <span>Less: Approved Operating Expenses</span>
-              <span className="font-mono-num">-{formatKES(statements.totalExpenses)}</span>
+              <span className="font-mono-num shrink-0">-{formatKES(statements.totalExpenses)}</span>
             </div>
-            <div className="flex justify-between py-2.5 border-t-2 border-slate-300 dark:border-slate-700 font-bold text-sm text-emerald-800 dark:text-emerald-400">
+            <div className="flex justify-between gap-3 py-2.5 border-t-2 border-slate-300 dark:border-slate-700 font-bold text-sm text-emerald-800 dark:text-emerald-400">
               <span>Net Surplus (Profit)</span>
-              <span className="font-mono-num">{formatKES(statements.netSurplus)}</span>
+              <span className="font-mono-num shrink-0">{formatKES(statements.netSurplus)}</span>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
             <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100 pb-2 border-b border-slate-200 dark:border-slate-800">
               Balance Sheet (Statement of Financial Position)
             </h3>
             <div className="font-semibold text-slate-500">Assets</div>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between gap-3 py-1">
               <span>Cash &amp; Bank Balances</span>
-              <span className="font-mono-num">{formatKES(statements.bankCash)}</span>
+              <span className="font-mono-num shrink-0">{formatKES(statements.bankCash)}</span>
             </div>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between gap-3 py-1">
               <span>Member Loans Receivable</span>
-              <span className="font-mono-num">{formatKES(statements.loansReceivable)}</span>
+              <span className="font-mono-num shrink-0">{formatKES(statements.loansReceivable)}</span>
             </div>
-            <div className="flex justify-between py-2 border-t border-slate-200 dark:border-slate-800 font-semibold">
+            <div className="flex justify-between gap-3 py-2 border-t border-slate-200 dark:border-slate-800 font-semibold">
               <span>Total Assets</span>
-              <span className="font-mono-num">{formatKES(statements.totalAssets)}</span>
+              <span className="font-mono-num shrink-0">{formatKES(statements.totalAssets)}</span>
             </div>
 
             <div className="font-semibold text-slate-500 pt-2">Liabilities &amp; Member Equity</div>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between gap-3 py-1">
               <span>Member BOSA Deposits (Liability)</span>
-              <span className="font-mono-num">{formatKES(statements.memberBosaDeposits)}</span>
+              <span className="font-mono-num shrink-0">{formatKES(statements.memberBosaDeposits)}</span>
             </div>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between gap-3 py-1">
               <span>Member Share Capital (Equity)</span>
-              <span className="font-mono-num">{formatKES(statements.shareCapital)}</span>
+              <span className="font-mono-num shrink-0">{formatKES(statements.shareCapital)}</span>
             </div>
-            <div className="flex justify-between py-1">
+            <div className="flex justify-between gap-3 py-1">
               <span>Retained Net Surplus</span>
-              <span className="font-mono-num">{formatKES(statements.retainedSurplus)}</span>
+              <span className="font-mono-num shrink-0">{formatKES(statements.retainedSurplus)}</span>
             </div>
-            <div className="flex justify-between py-2.5 border-t-2 border-slate-300 dark:border-slate-700 font-bold text-sm">
+            <div className="flex justify-between gap-3 py-2.5 border-t-2 border-slate-300 dark:border-slate-700 font-bold text-sm">
               <span>Total Liabilities &amp; Equity</span>
-              <span className="font-mono-num">
+              <span className="font-mono-num shrink-0">
                 {formatKES(statements.totalLiabilities + statements.totalEquity)}
               </span>
             </div>
@@ -763,7 +763,7 @@ export function ReportsCenterPage() {
                     <td className="py-2.5 px-4 font-mono-num font-semibold text-slate-800 dark:text-slate-200">
                       {a.action}
                     </td>
-                    <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 max-w-md">{a.details}</td>
+                    <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 min-w-[200px] max-w-md">{a.details}</td>
                     <td className="py-2.5 px-4 font-mono-num text-[11px] text-slate-500">
                       {a.sha256_hash.slice(0, 16)}...
                     </td>

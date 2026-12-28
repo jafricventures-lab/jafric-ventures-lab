@@ -56,8 +56,8 @@ export function MembersDirectoryPage() {
     <div className="space-y-6">
       {/* Members Table */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
+        <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="min-w-0">
             <h2 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">
               SACCO Members &amp; Derived Ledger Balances ({filteredMembers.length})
             </h2>
@@ -65,11 +65,11 @@ export function MembersDirectoryPage() {
               Every Share Capital, BOSA Deposit, and Loan Receivable balance is dynamically projected from Sum(Credits) - Sum(Debits).
             </p>
           </div>
-          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs max-w-full">
             <button
               type="button"
               onClick={() => setGroupFilter('ALL')}
-              className={`px-2.5 py-1 rounded-md font-medium ${
+              className={`px-2.5 py-1.5 sm:py-1 rounded-md font-medium whitespace-nowrap ${
                 groupFilter === 'ALL'
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400'
@@ -82,7 +82,7 @@ export function MembersDirectoryPage() {
                 key={g.id}
                 type="button"
                 onClick={() => setGroupFilter(g.id)}
-                className={`px-2.5 py-1 rounded-md font-medium whitespace-nowrap ${
+                className={`px-2.5 py-1.5 sm:py-1 rounded-md font-medium whitespace-nowrap ${
                   groupFilter === g.id
                     ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400'
@@ -94,7 +94,7 @@ export function MembersDirectoryPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto max-w-full">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
@@ -168,12 +168,12 @@ export function MembersDirectoryPage() {
       {/* Immutable Ledger Inspector for Selected Member */}
       {selectedMember && (
         <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
+          <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="min-w-0">
               <h3 className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100">
                 Immutable Double-Entry Ledger Lines — {selectedMember.full_name} ({selectedMember.employee_code})
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400 break-words">
                 KRA PIN {selectedMember.kra_pin} · Phone {selectedMember.phone} · Next of Kin: {selectedMember.next_of_kin_name} ({selectedMember.next_of_kin_relation})
               </p>
             </div>
@@ -182,9 +182,9 @@ export function MembersDirectoryPage() {
           {correctEntryId && (
             <form
               onSubmit={handlePostCorrection}
-              className="p-4 bg-amber-50/70 dark:bg-amber-950/30 border-b border-amber-200 dark:border-amber-800 flex flex-wrap items-end gap-3 text-xs"
+              className="p-4 bg-amber-50/70 dark:bg-amber-950/30 border-b border-amber-200 dark:border-amber-800 flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 text-xs"
             >
-              <div>
+              <div className="w-full sm:w-auto min-w-0">
                 <label className="block font-medium mb-1" htmlFor="corr-verifier">
                   Supervisory Verifier
                 </label>
@@ -192,7 +192,7 @@ export function MembersDirectoryPage() {
                   id="corr-verifier"
                   value={verifierId}
                   onChange={(e) => setVerifierId(e.target.value)}
-                  className="border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 bg-white dark:bg-slate-800"
+                  className="w-full sm:w-auto max-w-full border border-slate-300 dark:border-slate-700 rounded px-2.5 py-2 sm:py-1.5 bg-white dark:bg-slate-800"
                 >
                   {scoped.users
                     .filter((u) => u.id !== currentUser.id && u.role_category !== 'MEMBER')
@@ -203,7 +203,7 @@ export function MembersDirectoryPage() {
                     ))}
                 </select>
               </div>
-              <div className="flex-1 min-w-[200px]">
+              <div className="flex-1 w-full sm:w-auto sm:min-w-[200px]">
                 <label className="block font-medium mb-1" htmlFor="corr-reason">
                   Correction Audit Reason
                 </label>
@@ -214,27 +214,29 @@ export function MembersDirectoryPage() {
                   placeholder="Explicit reason for offsetting reversal entry"
                   value={correctionReason}
                   onChange={(e) => setCorrectionReason(e.target.value)}
-                  className="w-full border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 bg-white dark:bg-slate-800"
+                  className="w-full border border-slate-300 dark:border-slate-700 rounded px-2.5 py-2 sm:py-1.5 bg-white dark:bg-slate-800"
                 />
               </div>
-              <button
-                type="submit"
-                style={{ backgroundColor: activeTenant.primary_color }}
-                className="px-3 py-1.5 text-white font-semibold rounded"
-              >
-                Post Offsetting Entry
-              </button>
-              <button
-                type="button"
-                onClick={() => setCorrectEntryId(null)}
-                className="px-3 py-1.5 border border-slate-300 dark:border-slate-700 rounded"
-              >
-                Cancel
-              </button>
+              <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+                <button
+                  type="submit"
+                  style={{ backgroundColor: activeTenant.primary_color }}
+                  className="flex-1 sm:flex-initial px-3 py-2 sm:py-1.5 text-white font-semibold rounded"
+                >
+                  Post Offsetting Entry
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCorrectEntryId(null)}
+                  className="flex-1 sm:flex-initial px-3 py-2 sm:py-1.5 border border-slate-300 dark:border-slate-700 rounded"
+                >
+                  Cancel
+                </button>
+              </div>
             </form>
           )}
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto max-w-full">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
